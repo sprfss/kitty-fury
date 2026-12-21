@@ -1,0 +1,98 @@
+# Kitty personalizada para Kali Linux
+
+Configuración de la terminal [Kitty](https://sw.kovidgoyal.net/kitty/) para Kali Linux con escritorio XFCE: tema Dracula con colores reforzados, cursor rosa, imagen de fondo, copiar al seleccionar y pegar con clic derecho.
+
+## Instalación (4 comandos)
+
+```bash
+sudo apt install -y git
+git clone https://github.com/sprfss/kitty-fury.git
+cd kitty-fury
+bash install.sh
+```
+
+Después cierra todas las ventanas de Kitty y ábrela de nuevo (`kitty &`).
+
+El script:
+
+1. Instala `kitty` y la fuente `fonts-dejavu-core` desde los repositorios de Kali.
+2. Hace una copia de seguridad de tu `~/.config/kitty/kitty.conf` si ya existía.
+3. Copia `kitty.conf` y la imagen de fondo a `~/.config/kitty/`.
+4. Pone Kitty como terminal por defecto del sistema (`x-terminal-emulator`).
+
+### Paso opcional: que XFCE use Kitty
+
+- **Terminal por defecto en XFCE:** Configuración → Aplicaciones favoritas → Utilidades → Emulador de terminal → Kitty.
+- **Icono en el panel:** abre el menú de Kali, busca *kitty* y arrastra el icono a la barra de arriba, junto a la terminal.
+
+## Cambiar la imagen de fondo
+
+Guarda la nueva imagen en `~/.config/kitty/`. Kitty necesita la imagen en PNG; si tu imagen es `.jpg` o `.webp`, conviértela así (requiere `sudo apt install -y imagemagick`):
+
+```bash
+convert ~/Downloads/mi-imagen.jpg ~/.config/kitty/mi-fondo.png
+```
+
+Luego cambia esta línea de `~/.config/kitty/kitty.conf` con el nombre de tu imagen:
+
+```
+background_image /home/TU_USUARIO/.config/kitty/mi-fondo.png
+```
+
+Y pulsa `Ctrl+Shift+F5` dentro de Kitty para recargar.
+
+Si la imagen distrae al leer:
+
+- Sube `background_tint` (por ejemplo a `0.8`): el color del tema tapa más la imagen.
+- O conviértela desenfocada y oscurecida:
+  ```bash
+  convert ~/Downloads/mi-imagen.jpg -blur 0x8 -brightness-contrast -30x0 ~/.config/kitty/mi-fondo.png
+  ```
+
+## Atajos útiles
+
+| Atajo | Acción |
+| --- | --- |
+| Seleccionar con el ratón | Copia al portapapeles |
+| Clic derecho | Pega |
+| `Ctrl+Shift+C` / `Ctrl+Shift+V` | Copiar / pegar |
+| `Ctrl+Shift+T` | Nueva pestaña |
+| `Ctrl+Shift+=` / `Ctrl+Shift+-` | Agrandar / reducir la letra (temporal) |
+| `Ctrl+Shift+F5` | Recargar la configuración |
+
+## Cómo se hizo esta terminal
+
+Todo está en un único archivo, `~/.config/kitty/kitty.conf`. Estas son las decisiones que se tomaron:
+
+**Tipografía**
+- `font_family DejaVu Sans Mono` y `font_size 13.0`. Es la misma fuente que usa la terminal Glyph en Linux, de donde partió la idea.
+
+**Cursor rosa de bloque**
+- `cursor #ff79c6` (el rosa de Dracula) y `cursor_text_color #282a36`.
+- `cursor_shape block` y `shell_integration no-cursor`: sin la segunda opción, la integración de Kitty con zsh cambia el cursor a una barra al escribir en el prompt.
+
+**Copiar y pegar**
+- `copy_on_select clipboard`: lo que seleccionas se copia solo.
+- `mouse_map right press ungrabbed paste_from_clipboard`: pega con clic derecho.
+
+**Fondo con imagen en lugar de transparencia**
+- La idea inicial era transparencia real con `background_opacity 0.9`, pero eso necesita un compositor con aceleración gráfica. En Kali dentro de VMware sin aceleración 3D, el compositor de XFCE no funciona (aviso `Unsupported GL renderer (llvmpipe)`) y Kitty muestra *"Failed to enable transparency"*.
+- Como alternativa se usa una imagen de fondo: `background_image`, `background_image_layout cscaled` (cubre la ventana sin deformarla) y `background_tint 0.7` (oscurece la imagen con el color del tema para que el texto se lea).
+- No se usa picom. Si tu equipo sí tiene compositor, `background_opacity 0.9` dará transparencia real además del fondo.
+
+**Contraste del texto**
+- `text_composition_strategy 1.2 45`: letras algo más gruesas.
+- Colores Dracula reforzados (`color1`–`color14`): versiones más vivas del rojo, verde, amarillo, lila, rosa y cian, para que la salida de `ls`, `ip a` y el prompt destaquen sobre la imagen.
+- `color8 #a5b6e9`: el gris azulado de Dracula (`#6272a4`, que usan por ejemplo los archivos `.bak` en `ls`), aclarado para que se lea.
+
+**Ventana**
+- `window_padding_width 4 12`: margen de 4 px arriba y abajo y 12 px a los lados.
+- `confirm_os_window_close 0`: cierra sin pedir confirmación.
+- Pestañas arriba con estilo `powerline` inclinado y colores del tema.
+
+## Desinstalar
+
+```bash
+sudo apt remove -y kitty
+rm -r ~/.config/kitty
+```
