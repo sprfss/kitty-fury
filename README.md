@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="captura.png" alt="Captura de la terminal Kitty personalizada" width="800" />
+</p>
+
 # Kitty personalizada para Kali Linux
 
 Configuración de la terminal [Kitty](https://sw.kovidgoyal.net/kitty/) para Kali Linux con escritorio XFCE: tema Dracula con colores reforzados, cursor rosa, imagen de fondo, copiar al seleccionar y pegar con clic derecho.
@@ -6,7 +10,7 @@ Configuración de la terminal [Kitty](https://sw.kovidgoyal.net/kitty/) para Kal
 
 ```bash
 sudo apt install -y git
-git clone https://github.com/sprfss/kitty-fury.git
+git clone https://github.com/TU_USUARIO/kitty-fury.git
 cd kitty-fury
 bash install.sh
 ```
