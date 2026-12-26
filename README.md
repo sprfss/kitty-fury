@@ -23,13 +23,36 @@ El script:
 2. Hace una copia de seguridad de tu `~/.config/kitty/kitty.conf` si ya existía.
 3. Copia `kitty.conf` y la imagen de fondo a `~/.config/kitty/`.
 4. Pone Kitty como terminal por defecto del sistema (`x-terminal-emulator`).
+5. Ancla Kitty en el panel de arriba, justo al lado de la terminal de Kali, con un icono propio de la shell (`kitty-fury.png`, el dragón).
 
-### Paso opcional: que XFCE use Kitty
+> Funciona tanto con `bash install.sh` (pide la contraseña cuando la necesita) como con `sudo bash install.sh`. En ambos casos la configuración se instala para tu usuario y Kitty se ancla en el panel de arriba, junto a la terminal. Si por lo que sea el icono no apareciera, puedes repetir solo ese paso con `bash install.sh --solo-panel`.
 
-- **Terminal por defecto en XFCE:** Configuración → Aplicaciones favoritas → Utilidades → Emulador de terminal → Kitty.
-- **Icono en el panel:** abre el menú de Kali, busca *kitty* y arrastra el icono a la barra de arriba, junto a la terminal.
+### Paso opcional: que Ctrl+Alt+T abra Kitty
 
-## Cambiar la imagen de fondo
+Configuración → Aplicaciones favoritas → Utilidades → Emulador de terminal → Kitty.
+
+### Aviso "Failed to enable transparency"
+
+Es normal en máquinas virtuales sin aceleración 3D: Kitty avisa de que no hay compositor para la transparencia, pero funciona igual con la imagen de fondo.
+
+## Fondo de escritorio incluido
+
+El repositorio trae un fondo de escritorio diseñado para combinar con esta terminal: `Kali-Dracula-4K.png` (3840×2160), con un degradado oscuro en tonos Dracula, resplandores morado y verde y el dragón de Kali como marca de agua muy sutil.
+
+<p align="center">
+  <img src="Kali-Dracula-4K.png" alt="Fondo de escritorio Kali Dracula" width="600" />
+</p>
+
+Para ponerlo como fondo de escritorio en Kali (XFCE), desde la carpeta del repositorio:
+
+```bash
+mkdir -p ~/Imágenes && cp Kali-Dracula-4K.png ~/Imágenes/
+for p in $(xfconf-query -c xfce4-desktop -l | grep last-image); do xfconf-query -c xfce4-desktop -p "$p" -s ~/Imágenes/Kali-Dracula-4K.png; done
+```
+
+También puedes hacerlo con el ratón: clic derecho en el escritorio → Configuración del escritorio → elige la imagen.
+
+## Cambiar la imagen de fondo de la terminal
 
 Guarda la nueva imagen en `~/.config/kitty/`. Kitty necesita la imagen en PNG; si tu imagen es `.jpg` o `.webp`, conviértela así (requiere `sudo apt install -y imagemagick`):
 
@@ -100,3 +123,4 @@ Todo está en un único archivo, `~/.config/kitty/kitty.conf`. Estas son las dec
 sudo apt remove -y kitty
 rm -r ~/.config/kitty
 ```
+
