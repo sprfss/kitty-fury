@@ -94,9 +94,9 @@ if [ "${1:-}" = "--solo-panel" ]; then
     exit 0
 fi
 
-echo "[1/5] Instalando Kitty y la fuente DejaVu Sans Mono..."
+echo "[1/5] Instalando Kitty y la fuente Fira Code..."
 sudo apt update
-sudo apt install -y kitty fonts-dejavu-core
+sudo apt install -y kitty fonts-firacode
 
 echo "[2/5] Guardando copia de seguridad de la configuración actual (si existe)..."
 mkdir -p "$CONF_DIR"

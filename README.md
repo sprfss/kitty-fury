@@ -19,7 +19,7 @@ Después cierra todas las ventanas de Kitty y ábrela de nuevo (`kitty &`).
 
 El script:
 
-1. Instala `kitty` y la fuente `fonts-dejavu-core` desde los repositorios de Kali.
+1. Instala `kitty` y la fuente `fonts-firacode` desde los repositorios de Kali.
 2. Hace una copia de seguridad de tu `~/.config/kitty/kitty.conf` si ya existía.
 3. Copia `kitty.conf` y la imagen de fondo a `~/.config/kitty/`.
 4. Pone Kitty como terminal por defecto del sistema (`x-terminal-emulator`).
@@ -92,11 +92,11 @@ Si la imagen distrae al leer:
 Todo está en un único archivo, `~/.config/kitty/kitty.conf`. Estas son las decisiones que se tomaron:
 
 **Tipografía**
-- `font_family DejaVu Sans Mono` y `font_size 13.0`. Es la misma fuente que usa la terminal Glyph en Linux, de donde partió la idea.
+- `font_family Fira Code` y `font_size 13`. Fuente con ligaduras, legible y nítida para terminal.
 
 **Cursor rosa de bloque**
 - `cursor #ff79c6` (el rosa de Dracula) y `cursor_text_color #282a36`.
-- `cursor_shape block` y `shell_integration no-cursor`: sin la segunda opción, la integración de Kitty con zsh cambia el cursor a una barra al escribir en el prompt.
+- `cursor_shape block`, `cursor_blink_interval 0` y `shell_integration no-cursor`: bloque fijo (sin parpadeo) y sin que la integración de zsh lo cambie a barra al escribir en el prompt.
 
 **Copiar y pegar**
 - `copy_on_select clipboard`: lo que seleccionas se copia solo.
@@ -116,6 +116,12 @@ Todo está en un único archivo, `~/.config/kitty/kitty.conf`. Estas son las dec
 - `window_padding_width 4 12`: margen de 4 px arriba y abajo y 12 px a los lados.
 - `confirm_os_window_close 0`: cierra sin pedir confirmación.
 - Pestañas arriba con estilo `powerline` inclinado y colores del tema.
+
+**Rendimiento**
+- `input_delay 0`: procesa las teclas al momento (sin micro-espera de agrupado).
+- `repaint_delay 6`: redibuja antes que el valor por defecto, para una sensación más fluida.
+- `sync_to_monitor yes`: evita tearing manteniendo sincronía con el monitor.
+- `cursor_blink_interval 0`: cursor fijo (sin parpadeo), lo que evita redibujos periódicos.
 
 ## Desinstalar
 
