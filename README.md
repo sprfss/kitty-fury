@@ -6,13 +6,13 @@
 
 Configuración de la terminal [Kitty](https://sw.kovidgoyal.net/kitty/) para Kali Linux con escritorio XFCE: tema Dracula con colores reforzados, cursor rosa, imagen de fondo, copiar al seleccionar y pegar con clic derecho.
 
-> El fondo recomendado para la terminal ya viene en el repo: `fondo-kali.png` (se copia a `~/.config/kitty/` al instalar).
+> Imagen de fondo recomendada: `fondo-kali.png` (incluida en el repo y copiada a `~/.config/kitty/` al instalar).
 
 ## Instalación (4 comandos)
 
 ```bash
-sudo apt install -y git
-git clone https://github.com/TU_USUARIO/kitty-fury.git
+sudo apt update -y
+git clone https://github.com/sprfss/kitty-fury.git
 cd kitty-fury
 bash install.sh
 ```
@@ -39,44 +39,24 @@ Es normal en máquinas virtuales sin aceleración 3D: Kitty avisa de que no hay 
 
 ## Fondo de escritorio incluido
 
-El repositorio trae un fondo de escritorio diseñado para combinar con esta terminal: `Kali-Dracula-4K.png` (3840×2160), con un degradado oscuro en tonos Dracula, resplandores morado y verde y el dragón de Kali como marca de agua muy sutil.
+El repositorio incluye `fondo-kali.png` como imagen recomendada (también sirve como fondo de escritorio).
 
 <p align="center">
-  <img src="Kali-Dracula-4K.png" alt="Fondo de escritorio Kali Dracula" width="600" />
+  <img src="fondo-kali.png" alt="Fondo recomendado Kali" width="600" />
 </p>
 
 Para ponerlo como fondo de escritorio en Kali (XFCE), desde la carpeta del repositorio:
 
 ```bash
-mkdir -p ~/Imágenes && cp Kali-Dracula-4K.png ~/Imágenes/
-for p in $(xfconf-query -c xfce4-desktop -l | grep last-image); do xfconf-query -c xfce4-desktop -p "$p" -s ~/Imágenes/Kali-Dracula-4K.png; done
+mkdir -p ~/Imágenes && cp fondo-kali.png ~/Imágenes/
+for p in $(xfconf-query -c xfce4-desktop -l | grep last-image); do xfconf-query -c xfce4-desktop -p "$p" -s ~/Imágenes/fondo-kali.png; done
 ```
 
 También puedes hacerlo con el ratón: clic derecho en el escritorio → Configuración del escritorio → elige la imagen.
 
-## Cambiar la imagen de fondo de la terminal
+## Cambiar la imagen de fondo
 
-Guarda la nueva imagen en `~/.config/kitty/`. Kitty necesita la imagen en PNG; si tu imagen es `.jpg` o `.webp`, conviértela así (requiere `sudo apt install -y imagemagick`):
-
-```bash
-convert ~/Downloads/mi-imagen.jpg ~/.config/kitty/mi-fondo.png
-```
-
-Luego cambia esta línea de `~/.config/kitty/kitty.conf` con el nombre de tu imagen:
-
-```
-background_image /home/TU_USUARIO/.config/kitty/mi-fondo.png
-```
-
-Y pulsa `Ctrl+Shift+F5` dentro de Kitty para recargar.
-
-Si la imagen distrae al leer:
-
-- Sube `background_tint` (por ejemplo a `0.8`): el color del tema tapa más la imagen.
-- O conviértela desenfocada y oscurecida:
-  ```bash
-  convert ~/Downloads/mi-imagen.jpg -blur 0x8 -brightness-contrast -30x0 ~/.config/kitty/mi-fondo.png
-  ```
+El fondo recomendado es `fondo-kali.png` (ya incluida en el repo). Si quieres usar otra imagen, cópiala a `~/.config/kitty/` (en PNG), cambia la línea `background_image` en `~/.config/kitty/kitty.conf` con la ruta de tu imagen y recarga con `Ctrl+Shift+F5`.
 
 ## Atajos útiles
 
@@ -131,4 +111,3 @@ Todo está en un único archivo, `~/.config/kitty/kitty.conf`. Estas son las dec
 sudo apt remove -y kitty
 rm -r ~/.config/kitty
 ```
-
