@@ -96,7 +96,8 @@ Todo está en un único archivo, `~/.config/kitty/kitty.conf`. Estas son las dec
 **Ventana**
 - `window_padding_width 4 12`: margen de 4 px arriba y abajo y 12 px a los lados.
 - `confirm_os_window_close 0`: cierra sin pedir confirmación.
-- Pestañas arriba con estilo `powerline` inclinado y colores del tema.
+- Pestañas arriba con estilo `powerline` inclinado (barra personalizada en `tab_bar.py`) y colores del tema.
+- Cada pestaña muestra una `×` para cerrarla y la barra incluye un `+` para abrir una nueva pestaña.
 
 **Rendimiento**
 - `input_delay 0`: procesa las teclas al momento (sin micro-espera de agrupado).

@@ -108,6 +108,7 @@ fi
 
 echo "[3/5] Copiando configuración y fondo a $CONF_DIR..."
 cp "$REPO_DIR/kitty.conf" "$CONF_DIR/kitty.conf"
+[ -f "$REPO_DIR/tab_bar.py" ] && cp "$REPO_DIR/tab_bar.py" "$CONF_DIR/tab_bar.py"
 cp "$REPO_DIR/$FONDO" "$CONF_DIR/$FONDO"
 [ -f "$REPO_DIR/$ICON" ] && cp "$REPO_DIR/$ICON" "$CONF_DIR/$ICON"
 # Asegura que la ruta del fondo apunte a la carpeta de este usuario
