@@ -45,14 +45,11 @@ El repositorio incluye `fondo-kali.png` como imagen recomendada (también sirve 
   <img src="fondo-kali.png" alt="Fondo recomendado Kali" width="600" />
 </p>
 
-Para ponerlo como fondo de escritorio en Kali (XFCE), desde la carpeta del repositorio:
+Para ponerlo como fondo de escritorio en Kali (XFCE), con la imagen en la carpeta raíz del repo:
 
-```bash
-mkdir -p ~/Imágenes && cp fondo-kali.png ~/Imágenes/
-for p in $(xfconf-query -c xfce4-desktop -l | grep last-image); do xfconf-query -c xfce4-desktop -p "$p" -s ~/Imágenes/fondo-kali.png; done
-```
-
-También puedes hacerlo con el ratón: clic derecho en el escritorio → Configuración del escritorio → elige la imagen.
+1. Clic derecho en el escritorio → **Configuración del escritorio**.
+2. En la pestaña **Fondo**, haz clic en el selector de carpeta y elige la carpeta `kitty-fury` (la del repo).
+3. Selecciona `fondo-kali.png` de la lista.
 
 ## Cambiar la imagen de fondo de la terminal
 
