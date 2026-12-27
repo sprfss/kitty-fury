@@ -39,7 +39,7 @@ Es normal en máquinas virtuales sin aceleración 3D: Kitty avisa de que no hay 
 
 ## Fondo de escritorio incluido
 
-El repositorio incluye `fondo-kali.png` como imagen recomendada (también sirve como fondo de escritorio).
+El repositorio incluye `fondo-kali.png` como imagen recomendada de fondo de escritorio junto a la terminal para que la estética sea la mejor.
 
 <p align="center">
   <img src="fondo-kali.png" alt="Fondo recomendado Kali" width="600" />
