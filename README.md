@@ -6,7 +6,7 @@
 
 Configuración de la terminal [Kitty](https://sw.kovidgoyal.net/kitty/) para Kali Linux con escritorio XFCE: tema Dracula con colores reforzados, cursor rosa, imagen de fondo, copiar al seleccionar y pegar con clic derecho.
 
-> Imagen de fondo recomendada: `fondo-kali.png` (incluida en el repo y copiada a `~/.config/kitty/` al instalar).
+> Imagen de fondo de la terminal: `fondo-terminal.png` (incluida en el repo y copiada a `~/.config/kitty/` al instalar).
 
 ## Instalación (4 comandos)
 
@@ -54,9 +54,9 @@ for p in $(xfconf-query -c xfce4-desktop -l | grep last-image); do xfconf-query 
 
 También puedes hacerlo con el ratón: clic derecho en el escritorio → Configuración del escritorio → elige la imagen.
 
-## Cambiar la imagen de fondo
+## Cambiar la imagen de fondo de la terminal
 
-El fondo recomendado es `fondo-kali.png` (ya incluida en el repo). Si quieres usar otra imagen, cópiala a `~/.config/kitty/` (en PNG), cambia la línea `background_image` en `~/.config/kitty/kitty.conf` con la ruta de tu imagen y recarga con `Ctrl+Shift+F5`.
+El fondo de la terminal que trae la shell es `fondo-terminal.png` (ya incluida en el repo). Si quieres usar otra imagen, cópiala a `~/.config/kitty/` (en PNG), cambia la línea `background_image` en `~/.config/kitty/kitty.conf` con la ruta de tu imagen y recarga con `Ctrl+Shift+F5`.
 
 ## Atajos útiles
 

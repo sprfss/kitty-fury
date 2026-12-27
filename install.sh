@@ -4,7 +4,7 @@ set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SCRIPT="$REPO_DIR/$(basename "${BASH_SOURCE[0]}")"
-FONDO="fondo-kali.png"
+FONDO="fondo-terminal.png"
 ICON="kitty-fury.png"   # icono propio de la shell para el lanzador del panel
 
 # Si se ejecuta con sudo, instalar para el usuario real (no para root)
