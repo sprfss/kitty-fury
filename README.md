@@ -17,7 +17,9 @@ cd kitty-fury
 bash install.sh
 ```
 
-Después cierra todas las ventanas de Kitty y ábrela de nuevo (`kitty &`).
+> Cuando termine la instalación puedes borrar la carpeta `kitty-fury` si quieres: el instalador ya copió todo lo necesario a `~/.config/kitty/`.
+
+Después, cierra todas las ventanas de Kitty que tuvieras abiertas y abre la nueva haciendo clic en el icono de Kitty que se acaba de anclar en la barra superior (panel de XFCE).
 
 El script:
 
